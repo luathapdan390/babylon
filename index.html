@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Babylonian Finance Tower - MPT Calculator</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="header">
+        <h1>The Babylonian Finance Tower 🏛️</h1>
+        <h2>Modern Portfolio Theory (MPT) Calculator</h2>
+    </div>
+
+    <div class="container">
+        <div class="explanation">
+            <h3>📜 Markowitz's Wisdom (Harry Markowitz - Nobel 1990)</h3>
+            <p>MPT suggests that investors can optimize their portfolio by accepting a **reasonable level of risk** to achieve **maximum return**, or put simply, maximizing return for a specific level of risk. The core idea is **diversification** to reach the <span class="highlight">"The Efficient Frontier"</span>.</p>
+            
+            <div class="formula-box">
+                <p class="formula">
+                    $$\sigma_p^2 = w_A^2 \sigma_A^2 + w_B^2 \sigma_B^2 + 2 w_A w_B \text{Cov}(R_A, R_B)$$
+                </p>
+            </div>
+            
+            <h3>🔑 Meaning of Variables (The Foundation of Wealth)</h3>
+            <ul class="variables-list">
+                <li><span class="var-name">$\sigma_p^2$:</span> <span class="var-meaning"><strong>Portfolio Variance (Risk).</strong></span> This is the result we aim to find.</li>
+                <li><span class="var-name">$w_A, w_B$:</span> <span class="var-meaning"><strong>Investment Weights</strong> in Asset A and B.</span> Must ensure that $w_A + w_B = 1$ (or 100%).</li>
+                <li><span class="var-name">$\sigma_A^2, \sigma_B^2$:</span> <span class="var-meaning"><strong>Variance (Risk)</strong> of Asset A and B individually.</span> Measures the volatility of each asset.</li>
+                <li><span class="var-name">$\text{Cov}(R_A, R_B)$:</span> <span class="var-meaning"><strong>Covariance</strong> between the returns of A and B.</span> Describes how their returns move together (positively or negatively correlated). This is the key to diversification.</li>
+            </ul>
+
+            <div class="application-guide">
+                <h3>📈 Applying the Results: Risk Management</h3>
+                <p>The calculated result, especially the **Standard Deviation ($\sigma_p$)**, is the **total risk** of your combined portfolio. The magic of MPT lies in the **Covariance term** ($2 w_A w_B \text{Cov}(R_A, R_B)$):</p>
+                <ol>
+                    <li><strong>Negative Covariance ($\text{Cov} < 0$):</strong> This is the ideal scenario for risk reduction! It means when Asset A performs poorly, Asset B tends to perform well (and vice versa). When you combine them, the $2 w_A w_B \text{Cov}(R_A, R_B)$ term **becomes negative**, significantly reducing the overall portfolio variance ($\sigma_p^2$) compared to just the sum of individual risks.</li>
+                    <li><strong>Low Positive Covariance ($\text{Cov} \approx 0$):</strong> Assets move somewhat independently. The diversification benefit is still strong, as the risk is less than the simple weighted average of individual risks.</li>
+                    <li><strong>High Positive Covariance ($\text{Cov} > 0$):</strong> Assets tend to move up and down together. The diversification benefit is minimal or non-existent, and the portfolio risk will be close to the simple weighted average risk.</li>
+                </ol>
+                <p class="example-text"><strong>Example Application:</strong> If your calculation shows $\sigma_p = 0.15$ (15% risk) with a $30\% \text{ Real Estate } (A)$ and $70\% \text{ Stocks } (B)$ split, and you find that a portfolio of $100\% \text{ Stocks } (B)$ has $\sigma_B = 0.25$ (25% risk), then by diversifying you **reduced the risk by $10$ percentage points** (or $40\%$ relative reduction in risk, i.e., $(0.25-0.15)/0.25$).</p>
+            </div>
+        </div>
+        
+        <div class="calculator">
+            <h3>🌟 Portfolio Calculation Altar</h3>
+            <div class="input-group">
+                <label for="wA">$w_A$ (Weight A, %):</label>
+                <input type="number" id="wA" value="50" min="0" max="100" step="any" oninput="calculateVariance()">
+            </div>
+            <div class="input-group">
+                <label for="sigmaA2">$\sigma_A^2$ (Variance A):</label>
+                <input type="number" id="sigmaA2" value="0.04" min="0" step="any" oninput="calculateVariance()">
+            </div>
+            <div class="input-group">
+                <label for="wB">$w_B$ (Weight B, %):</label>
+                <input type="number" id="wB" value="50" disabled> </div>
+            <div class="input-group">
+                <label for="sigmaB2">$\sigma_B^2$ (Variance B):</label>
+                <input type="number" id="sigmaB2" value="0.09" min="0" step="any" oninput="calculateVariance()">
+            </div>
+            <div class="input-group full-width">
+                <label for="covAB">$\text{Cov}(R_A, R_B)$ (Covariance):</label>
+                <input type="number" id="covAB" value="0.01" step="any" oninput="calculateVariance()">
+            </div>
+
+            <div class="result-box">
+                <h4>Calculation Results:</h4>
+                <p>
+                    <span class="result-label">Portfolio Variance ($\sigma_p^2$):</span>
+                    <span id="resultVariance" class="result-value">0.0525</span>
+                </p>
+                <p>
+                    <span class="result-label">Portfolio Std. Dev. ($\sigma_p$, Risk):</span>
+                    <span id="resultStdDev" class="result-value">0.2291</span>
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <div class="footer">
+        <p>&copy; 2025 Babylonian Treasures. The Foundation of Modern Finance.</p>
+    </div>
+
+    <script>
+        // Function to calculate and update the results
+        function calculateVariance() {
+            // Get input values
+            const wAPercent = parseFloat(document.getElementById('wA').value) || 0;
+            const sigmaA2 = parseFloat(document.getElementById('sigmaA2').value) || 0;
+            const sigmaB2 = parseFloat(document.getElementById('sigmaB2').value) || 0;
+            const covAB = parseFloat(document.getElementById('covAB').value) || 0;
+
+            // Convert weights from % to decimal
+            const wA = wAPercent / 100;
+            
+            // Calculate wB and update the wB input field
+            const wB = (100 - wAPercent) / 100;
+            document.getElementById('wB').value = (100 - wAPercent).toFixed(2); // Update display in %
+
+            // Basic constraint check
+            if (wA < 0 || wA > 1) {
+                document.getElementById('resultVariance').textContent = 'Weight Error!';
+                document.getElementById('resultStdDev').textContent = 'Weight Error!';
+                return;
+            }
+            if (sigmaA2 < 0 || sigmaB2 < 0) {
+                 document.getElementById('resultVariance').textContent = 'Variance must be >= 0!';
+                 document.getElementById('resultStdDev').textContent = 'Variance must be >= 0!';
+                 return;
+            }
+
+            // Portfolio Variance Formula
+            // σp^2 = wA^2 * σA^2 + wB^2 * σB^2 + 2 * wA * wB * Cov(RA, RB)
+            const portfolioVariance = 
+                (wA * wA * sigmaA2) + 
+                (wB * wB * sigmaB2) + 
+                (2 * wA * wB * covAB);
+
+            // Standard Deviation (Risk)
+            const portfolioStdDev = Math.sqrt(Math.max(0, portfolioVariance)); // Use Math.max(0, ...) to handle potential floating point errors resulting in negative variance
+
+            // Update results on the interface
+            document.getElementById('resultVariance').textContent = portfolioVariance.toFixed(6);
+            document.getElementById('resultStdDev').textContent = portfolioStdDev.toFixed(4);
+        }
+
+        // Run the calculation function on initial load
+        document.addEventListener('DOMContentLoaded', calculateVariance);
+    </script>
+    
+    <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</body>
+</html>

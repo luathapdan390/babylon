@@ -1,0 +1,244 @@
+/* General setup for the Babylonian style */
+:root {
+    --color-background: #0d1b2a; /* Deep blue of Babylonian night */
+    --color-primary: #e09f3e;    /* Brilliant gold/bronze */
+    --color-secondary: #540b0e;  /* Brick red/Royal red */
+    --color-text-light: #fefae0; /* Pale cream */
+    --color-accent: #a98467;     /* Aged bronze */
+    --color-box-bg: rgba(254, 250, 224, 0.05); /* Transparent box background */
+}
+
+body {
+    font-family: 'Roboto', sans-serif;
+    background-color: var(--color-background);
+    color: var(--color-text-light);
+    margin: 0;
+    padding: 0;
+    line-height: 1.6;
+    background-image: 
+        repeating-linear-gradient(45deg, var(--color-background) 0, var(--color-background) 10px, rgba(0,0,0,0.1) 10px, rgba(0,0,0,0.1) 11px),
+        url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="pattern-babylon" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M 0 0 L 10 10 L 0 20 Z M 20 0 L 10 10 L 20 20 Z" fill="rgba(224, 159, 62, 0.05)"/></pattern></defs><rect width="100%" height="100%" fill="url(%23pattern-babylon)"/></svg>');
+    background-size: cover, 100px 100px;
+    background-blend-mode: multiply;
+}
+
+.header {
+    background-color: var(--color-secondary);
+    color: var(--color-text-light);
+    padding: 30px 20px;
+    text-align: center;
+    border-bottom: 5px solid var(--color-primary);
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.5);
+}
+
+.header h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.5em;
+    color: var(--color-primary);
+    margin-bottom: 5px;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+}
+
+.header h2 {
+    font-size: 1.2em;
+    font-weight: 400;
+}
+
+.container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-around;
+    padding: 40px 20px;
+    max-width: 1200px;
+    margin: auto;
+}
+
+/* Explanation and Calculator boxes */
+.explanation, .calculator {
+    background-color: var(--color-box-bg);
+    padding: 30px;
+    margin: 15px;
+    border: 1px solid var(--color-accent);
+    border-radius: 8px;
+    box-shadow: 0 0 20px rgba(224, 159, 62, 0.2);
+}
+
+.explanation {
+    flex: 2; 
+    min-width: 400px;
+}
+
+.calculator {
+    flex: 1; 
+    min-width: 300px;
+}
+
+h3 {
+    font-family: 'Playfair Display', serif;
+    color: var(--color-primary);
+    border-bottom: 2px solid var(--color-accent);
+    padding-bottom: 10px;
+    margin-top: 0;
+}
+
+/* Formula */
+.formula-box {
+    text-align: center;
+    background-color: rgba(224, 159, 62, 0.1);
+    border: 1px solid var(--color-primary);
+    padding: 15px;
+    margin: 20px 0;
+    border-radius: 5px;
+}
+
+.formula {
+    font-size: 1.5em;
+    color: var(--color-text-light);
+}
+
+/* Variables explanation */
+.variables-list {
+    list-style: none;
+    padding-left: 0;
+}
+
+.variables-list li {
+    margin-bottom: 15px;
+    padding: 10px;
+    border-left: 3px solid var(--color-primary);
+    background-color: rgba(254, 250, 224, 0.03);
+}
+
+.var-name {
+    color: var(--color-primary);
+    font-weight: bold;
+    font-size: 1.1em;
+    margin-right: 10px;
+}
+
+.highlight {
+    color: var(--color-primary);
+    font-style: italic;
+    font-weight: 700;
+}
+
+/* Input fields and results */
+.input-group {
+    margin-bottom: 15px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.input-group label {
+    flex-basis: 50%;
+    color: var(--color-accent);
+}
+
+.input-group input {
+    flex-basis: 45%;
+    padding: 8px;
+    border: 1px solid var(--color-primary);
+    border-radius: 4px;
+    background-color: rgba(255, 255, 255, 0.1);
+    color: var(--color-text-light);
+    font-size: 1em;
+    text-align: right;
+}
+
+.input-group input:focus {
+    outline: none;
+    box-shadow: 0 0 5px var(--color-primary);
+}
+
+/* Disabled input field */
+.input-group input:disabled {
+    background-color: rgba(169, 132, 103, 0.1);
+    color: var(--color-accent);
+    border-color: var(--color-accent);
+}
+
+.full-width {
+    display: block;
+}
+
+.full-width input {
+    width: 100%;
+    margin-top: 5px;
+}
+
+.result-box {
+    margin-top: 30px;
+    padding: 20px;
+    background-color: var(--color-secondary);
+    border: 3px double var(--color-primary);
+    border-radius: 8px;
+    text-align: center;
+}
+
+.result-box h4 {
+    color: var(--color-text-light);
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4em;
+    margin-top: 0;
+}
+
+.result-label {
+    font-weight: bold;
+    color: var(--color-text-light);
+}
+
+.result-value {
+    display: block;
+    font-family: 'Playfair Display', serif;
+    font-size: 2em;
+    color: var(--color-primary);
+    margin-top: 5px;
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.7);
+}
+
+/* Application Guide */
+.application-guide {
+    margin-top: 30px;
+    padding: 20px;
+    border: 1px dashed var(--color-accent);
+    background-color: rgba(224, 159, 62, 0.05);
+    border-radius: 5px;
+}
+
+.application-guide ol {
+    padding-left: 20px;
+}
+
+.application-guide li {
+    margin-bottom: 10px;
+}
+
+.example-text {
+    font-style: italic;
+    color: var(--color-accent);
+    padding-top: 10px;
+    border-top: 1px dotted var(--color-accent);
+}
+
+/* Footer */
+.footer {
+    text-align: center;
+    padding: 20px;
+    border-top: 1px solid var(--color-accent);
+    color: var(--color-accent);
+    font-size: 0.9em;
+}
+
+/* Media Query for small screens */
+@media (max-width: 768px) {
+    .container {
+        flex-direction: column;
+    }
+
+    .explanation, .calculator {
+        margin: 10px 0;
+        width: 100%;
+        min-width: unset;
+    }
+}
